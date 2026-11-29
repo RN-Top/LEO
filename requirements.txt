@@ -1,4 +1,6 @@
 streamlit
-pillow
+pillow>=11.2
 numpy
 requests
+pillow-heif
+pymupdf
