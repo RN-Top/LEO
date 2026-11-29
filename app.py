@@ -2,11 +2,10 @@
 flip and grid Leonardo's paintings."""
 
 import streamlit as st
-from PIL import Image
-
 import fetch
 import tabs_a
 import tabs_b
+import upload
 from paintings import NAMES, P
 
 st.set_page_config(
@@ -37,14 +36,13 @@ def pick(label, key):
     )
     if src == "My own upload":
         up = st.file_uploader(
-            "Upload an image",
-            type=["jpg", "jpeg", "png"],
+            "Upload a file",
+            type=upload.TYPES,
             key=key + "_up",
         )
         if up is None:
             return None
-        img = Image.open(up).convert("RGB")
-        return fetch.fit(img)
+        return upload.read(up, key)
     name = st.selectbox(
         "Painting", NAMES, key=key + "_pick")
     st.caption(P[name]["year"])
